@@ -2,16 +2,17 @@ clear;
 
 %% database of the recording
 
+
 i = 0;
 
 i = i+1;
-db(i).subject    = 'NM023'; % animal name
-db(i).date          = '20260209'; % date of the recording
+db(i).subject    = 'MF001'; % animal name
+db(i).date          = '20261119'; % date of the recording
 db(i).exp         = [1]; % all the experiments in the recording
 db(i).expID         = 1; % the experiment you want to compute pixel map of
 db(i).n_planes       = 1;
 db(i).fun_channel   = 1;
-db(i).n_channels    = 1;
+db(i).n_channels    = 2;
 db(i).s2p_version   = 'python';
 db(i).root_storage   ='Z:\Data\2P';
 db(i).stim_type  = 'sparse_noise';
@@ -81,7 +82,7 @@ neurons = zscore(neurons, [], 2);
 
 %% load the stimulus data
 
-event = bonsai.load_events(db);
+event = bonsai.load_events_new(db);
 
 planeFrameTimes = event.frame.on(targetPlane:info.nPlanes:end); % time stamps of imaging frames
 

@@ -1,7 +1,7 @@
 clear;
 
 % set to folder with tiffs
-root = '\\10.233.25.135\FANCiNAS1\Data\2P\HS037\20260603\1';
+root = '\\10.233.25.135\FANCiNAS1\Data\2P\NM035\20260519\1';
 % root = 'Z:\Data\2P\HS028\20260211\2';
 % root = 'Z:\Data\2P\NM023\20260209\1';
 
@@ -50,6 +50,7 @@ zs = sscanf(vars{2}(2:end-1), '%f');
 nplanes = numel(zs);
 
 catch
+    warning('Error: could not retrieve fs,zs, nplanes. Falling back on hardcoded defaults ')
     fs = 5.869041182442207;
     zs = 0;
     nplanes = 1;

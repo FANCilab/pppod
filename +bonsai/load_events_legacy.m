@@ -1,4 +1,4 @@
-function event = load_events(ops)
+function event = load_events_legacy(ops)
 
 
 % to do for Heather
@@ -15,18 +15,21 @@ function event = load_events(ops)
 % - map stimulus to degree
 
 ops.root_dir = fullfile(ops.root_storage, ops.subject, ops.date, num2str(ops.exp));
+name_str = strcat(ops.subject, '_', ops.date, '_', num2str(ops.exp));
 
 % Preallocate structs to hold data
 event = struct();
 
 if exist(fullfile(ops.root_dir, 'SparseNoise_Log.bin'), 'file')
     stim_type = 'sparse_noise';
+
 elseif exist(fullfile(ops.root_dir, 'metadata.csv'), 'file')
     stim_type = 'gratings';
 end
     fprintf('Loading %s experiment', stim_type);
 
     fs = 1000; %harp sampling frequency;
+
 %% photodiode
 filepath = fullfile(ops.root_dir, 'photodiode.csv');
 if exist(filepath, 'file')
@@ -42,7 +45,7 @@ end
 
 %% stim times (times_grid)
 switch stim_type
-    case 'sparse noise'
+    case 'sparse_noise'
         filepath = fullfile(ops.root_dir, 'times_grid.csv');
 
         if exist(filepath, 'file')
@@ -125,12 +128,14 @@ else
         stim_type = 'gratings';
 
 end
-%% digital timestamps (mic frames)
-filepath = fullfile(ops.root_dir, 'timestamped_digital.csv');
 
-if exist(filepath, 'file')
+%% digital timestamps (mic frames)
+
     switch stim_type
-        case 'sparse_noise'
+        case 'sparse_noise_legacy'
+            filepath = fullfile(ops.root_dir, 'timestamped_digital.csv');
+            if exist(filepath, 'file')
+
             try
             dig_timestamps= readtable(filepath);
             frame_on = strcmp(dig_timestamps{:,3}, 'DI3');
@@ -150,8 +155,35 @@ if exist(filepath, 'file')
 
             fprintf('Loaded: %s\n', filepath);
             end
+            end
+
+        case 'sparse_noise'
+            filepath = fullfile(ops.root_dir,  [name_str, '_','microscopetimes.csv']);
+            if exist(filepath, 'file')
+            try
+                dig_timestamps= readtable(filepath);
+                frame_on = strcmp(dig_timestamps{:,3}, 'DI3');
+                event.frame.on = table2array(dig_timestamps(frame_on,1))- event.exp_start_t;
+                event.frame.off = table2array(dig_timestamps(~frame_on,1))- event.exp_start_t;
+                event.frame.number = cumsum(double(frame_on));
+                event.frame.times = table2array(dig_timestamps(:,1))- event.exp_start_t;
+
+                fprintf('Loaded: %s\n', filepath);
+            catch
+                dig_timestamps= readtable(filepath);
+                frame_on = strcmp(dig_timestamps{:,2}, 'DI3');
+                event.frame.on = table2array(dig_timestamps(frame_on,1))- event.exp_start_t;
+                event.frame.off = table2array(dig_timestamps(~frame_on,1))- event.exp_start_t;
+                event.frame.number = cumsum(double(frame_on));
+                event.frame.times = table2array(dig_timestamps(:,1))- event.exp_start_t;
+
+                fprintf('Loaded: %s\n', filepath);
+            end
+            end
 
         case 'gratings'
+            filepath = fullfile(ops.root_dir, 'timestamped_digital.csv');
+            if exist(filepath, 'file')
             dig_timestamps= readtable(filepath);
             frame_on = strcmp(dig_timestamps{:,2}, 'DI3');
             event.frame.on = table2array(dig_timestamps(frame_on,1))- event.exp_start_t;
@@ -159,7 +191,7 @@ if exist(filepath, 'file')
             event.frame.number = cumsum(double(frame_on));
             event.frame.times = table2array(dig_timestamps(:,1))- event.exp_start_t;
             fprintf('Loaded: %s\n', filepath);
-
+            end
     end
 else
     fprintf('File not found: %s\n', filepath);

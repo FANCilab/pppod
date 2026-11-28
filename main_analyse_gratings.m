@@ -19,11 +19,11 @@ clear;
 i = 0;
 
 i = i+1;
-db(i).subject    = 'NM039'; % animal name
-db(i).date          = '20260610'; % date of the recording
+db(i).subject    = 'NM037'; % animal name
+db(i).date          = '20260609'; % date of the recording
 db(i).exp         = [2]; % all the experiments in the recording
 db(i).expID         = 1; % the experiment you want to compute pixel map of
-db(i).n_planes       = 2;
+db(i).n_planes       = 1;
 db(i).fun_channel   = 1;
 db(i).n_channels    = 1;
 db(i).s2p_version   = 'python';
@@ -42,7 +42,8 @@ cd(code_repo);
 addpath(genpath(code_repo));
 addpath(genpath('C:\Users\User\Documents\Code\Suite2P_Matlab'))
 addpath('C:\Users\User\Documents\Code\FedBox');
-% addpath('C:\Users\User\Documents\Code\FedBox\rastermap_matlab');
+addpath('C:\Users\User\Documents\Code\FedBox\Plotting');
+addpath('C:\Users\User\Documents\Code\npy-matlab\npy-matlab');
 
 
 %% load the data
@@ -88,9 +89,14 @@ iscell(bad_cells,1) = 0;
 
 neurons_raw = F(logical(iscell(:,1)), :);
 
+neuropil = Fneu(logical(iscell(:,1)), :);
+
 %% subtract neuropil
 
-neuropil = Fneu(logical(iscell(:,1)), :);
+if ceil(info.volumeRate/info.nPlanes) >10
+neurons_raw = gaussFilt(neurons_raw', 2)';
+neuropil = gaussFilt(neuropil', 2)';
+end
 
 neurons = s2pUtils.estimateNeuropil_LFR(neurons_raw, neuropil);
 
@@ -107,9 +113,18 @@ planeFrameTimes = event.frame.on(targetPlane:info.nPlanes:end);
 planeRate = info.volumeRate;
 
 stimTimes = event.grating.stimTimes;
+stimTimes.onset = stimTimes.onset;
+stimTimes.offset = stimTimes.offset;
 
 stimMatrix = event.grating.stimMatrix(event.grating.stimIdx, targetPlane:info.nPlanes:end);
 stimMatrix_blank = event.grating.stimMatrix(event.grating.blankStimIdx, targetPlane:info.nPlanes:end);
+
+%% if needed, plot a selection of neurons
+toPlot = [1 2 3 4 7 11 13 15 23 26 28 31];
+toPlot = [1:100];
+
+figure;
+PlotDisplacedLFR(planeFrameTimes(1:5:3000) ,neurons(toPlot, 9001:5:12000)', 4);
 
 %% now compute average across stims
 
@@ -146,7 +161,7 @@ targetFolder  = fullfile(info.folder2p, 'Results', sprintf('plane_%d', targetPla
 opts.alpha = 0.05;
 opts.saveExt = 'png';
 opts.visible = 'off';
-opts.doPlot = false;
+opts.doPlot = true;
 
 results = analyze_grating_experiment(data, targetFolder, opts);
     % figDist = plot_results_distributions(results, targetFolder, opts);

@@ -74,7 +74,8 @@ if ~isempty(distInfos)
         end
 
         [xLine, yLine] = local_density_histogram(values, distInfos(iPlot).xValues);
-        stairs(ax, xLine, yLine, 'LineWidth', 1, 'Color','k');
+        % stairs(ax, xLine, yLine, 'LineWidth', 1, 'Color','k');
+        plot(ax, xLine, yLine, 'LineWidth', 1, 'Color','k');
 
         xlabel(ax, distInfos(iPlot).xLabel, 'Interpreter', 'none');
         ylabel(ax, 'Density');
@@ -83,7 +84,10 @@ if ~isempty(distInfos)
         box(ax, 'off');
 
         if ~isempty(distInfos(iPlot).xValues)
-            xlim(ax, [min(distInfos(iPlot).xValues) max(distInfos(iPlot).xValues)]);
+            % xlim(ax, [min(distInfos(iPlot).xValues) max(distInfos(iPlot).xValues)]);
+            xlim(ax, [0 max(distInfos(iPlot).xValues)]);
+            set(ax,'XTicks', distInfos(iPlot).xValues);
+
         end
     end
 

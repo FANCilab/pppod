@@ -13,30 +13,30 @@ i = 0;
 i = i+1;
 db(i).mouse_name    = 'HS028'; % animal name
 db(i).date          = '20260211'; % date of the recording
-db(i).exp_n         = [3]; % all the experiments in the recording
-db(i).expID         = 1; % the experiment you want to compute pixel map of
-db(i).regto = 1;
+db(i).exp_n         = [1]; % all the experiments in the recording
+db(i).expID         = 1; % the experiment you want to compute zstack of
+db(i).regto         = 1; % whcih channel to use to compute registration
 
 
 i = i+1;
 db(i).mouse_name    = 'HS034'; % animal name
 db(i).date          = '20260206'; % date of the recording
 db(i).exp_n         = [2]; % all the experiments in the recording
-db(i).expID         = 1; % the experiment you want to compute pixel map of
-db(i).regto = 1;
+db(i).expID         = 1; % the experiment you want to compute zstack of
+db(i).regto = 1; % whcih channel to use to compute registration
 
 i = i+1;
 db(i).mouse_name    = 'HS034'; % animal name
 db(i).date          = '20260210'; % date of the recording
 db(i).exp_n         = [1]; % all the experiments in the recording
-db(i).expID         = 1; % the experiment you want to compute pixel map of
+db(i).expID         = 1; % the experiment you want to compute zstack of
 db(i).regto = 1;
 
 i = i+1;
 db(i).mouse_name    = 'HS034'; % animal name
 db(i).date          = '20260209'; % date of the recording
 db(i).exp_n         = [1]; % all the experiments in the recording
-db(i).expID         = 1; % the experiment you want to compute pixel map of
+db(i).expID         = 1; % the experiment you want to compute zstack of
 db(i).regto = 1;
 
 %% Initialise options for registration
@@ -48,10 +48,9 @@ clear options;
 options.nFramesPerChunk = 1024;
 options.nFrames4TargetSelection = 100;
 % options.channels = 1;  %% if just Red Ch was acquired
-options.registrationChannel = 1;
 options.doClipping = false;  %!!!!SUPER IMPORTANT!!!!
 options.targetFrame= 'average';
-options.doBidi = 0;
+options.doBidi = 1;
 %% average and register the stack. Need to add code to save the relative 'info file' in the same folder
 % tiffs with the G and R zstack are going to be saved in
 % info.folderProcessed. check that it points to a directory on your PC!

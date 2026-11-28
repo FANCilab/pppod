@@ -24,7 +24,7 @@ info.expRef= sprintf('%s_%s_%d', info.subject,info.date, info.exp);
 
 info.localData = 'D:\Data\suite2p\'; %edit this so that the first one is your local data folder
 
-dataFolders = {info.localData ,'Z:\Data\2P','\\10.233.25.135\Data\2P'}; 
+dataFolders = {info.localData ,'Z:\Processed\2P','\\10.233.25.135\Processed\2P'}; 
 for k = 1:length(dataFolders)
     folder = fullfile(dataFolders{k}, info.subject, info.date, num2str(info.exp));
     if exist(folder, 'dir') ~= 0
@@ -33,7 +33,7 @@ for k = 1:length(dataFolders)
         break
     end
 end
-info.folderZstack = fullfile(info.folder2p, 'zStack');
+info.folderZstack = fullfile(info.localData, 'zStack');
 info.basename2p=sprintf('%s_%s_%d_2P', info.subject, info.date, info.exp);
 
 rawDataFolders = {'Z:\Data\2P','\\10.233.25.135\Data\2P'};
