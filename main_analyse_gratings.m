@@ -41,8 +41,10 @@ end
 cd(code_repo);
 addpath(genpath(code_repo));
 addpath(genpath('C:\Users\User\Documents\Code\Suite2P_Matlab'))
+%https://github.com/lfedros/FedBox
 addpath('C:\Users\User\Documents\Code\FedBox');
 addpath('C:\Users\User\Documents\Code\FedBox\Plotting');
+%https://github.com/kwikteam/npy-matlab
 addpath('C:\Users\User\Documents\Code\npy-matlab\npy-matlab');
 
 
